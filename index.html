@@ -302,7 +302,7 @@
                 <div class="card-petit">
                     <div class="card-top-label">
                         <div class="card-pill">
-                            <div class="pill-label">HOUR</div>
+                            <div class="pill-label">ALBUM</div>
                             <div class="pill-value" id="ui-album">Loading...</div>
                         </div>
                     </div>
@@ -312,7 +312,7 @@
                 <div class="card-petit">
                     <div class="card-top-label">
                         <div class="card-pill">
-                            <div class="pill-label">5 MOMENTS<br>OF THE DAY</div>
+                            <div class="pill-label">FILM</div>
                             <div class="pill-value" id="ui-movie">Loading...</div>
                         </div>
                     </div>
@@ -456,6 +456,11 @@
         };
 
         const MOMENT_NAMES = ['Matutina', 'Meridiana', 'Vespera', 'Nocturna', 'Aurora'];
+        const FILM_TITLES = {
+            'Matutina': "A Hard Day's Night", 'Meridiana': 'Help!',
+            'Vespera': 'Magical Mystery Tour', 'Nocturna': 'Yellow Submarine',
+            'Aurora': 'Let It Be'
+        };
         const MOMENT_IMAGES = {
             'Matutina': 'assets/Matutina.png', 'Meridiana': 'assets/Meridiana.png',
             'Vespera': 'assets/Vespera.png', 'Nocturna': 'assets/Nocturna.png',
@@ -642,13 +647,13 @@
             document.getElementById('ui-song').textContent = songName;
             document.getElementById('art-song').style.backgroundImage = `url('assets/decan_${getDecanNumber(ascLon)}.png')`;
 
-            // HOUR: album cover tied to the ascendant's zodiac sign
+            // ALBUM: album cover tied to the ascendant's zodiac sign
             document.getElementById('ui-album').textContent = ALBUM_NAMES[sign] || sign;
             document.getElementById('art-album').style.backgroundImage = `url('${BACKGROUNDS[sign]}')`;
 
-            // 5 MOMENTS OF THE DAY: current moment of the day
+            // FILM: current film (5 x 72deg from 0 Aries)
             const moment = getCurrentMoment(ascLon);
-            document.getElementById('ui-movie').textContent = moment;
+            document.getElementById('ui-movie').textContent = FILM_TITLES[moment];
             document.getElementById('art-movie').style.backgroundImage = `url('${MOMENT_IMAGES[moment]}')`;
         }
 
